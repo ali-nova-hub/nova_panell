@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nova Panel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{
+  --bg:#07070f;--card:rgba(255,255,255,.055);--bd:rgba(255,255,255,.1);
+  --tx:#eceefe;--mut:#8c90b3;--p1:#8b5cf6;--p2:#22d3ee;--ok:#34d399;--bad:#fb7185;--warn:#fbbf24;
+}
+*{box-sizing:border-box;margin:0}
+body{font-family:Vazirmatn,Tahoma,sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;overflow-x:hidden}
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden}
+.bg i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.45;animation:fl 18s ease-in-out infinite}
+.bg i:nth-child(1){width:480px;height:480px;background:#6d28d9;top:-120px;right:-100px}
+.bg i:nth-child(2){width:420px;height:420px;background:#0891b2;bottom:-120px;left:-80px;animation-delay:-6s}
+.bg i:nth-child(3){width:300px;height:300px;background:#db2777;top:45%;left:40%;opacity:.22;animation-delay:-11s}
+@keyframes fl{50%{transform:translate(40px,-50px) scale(1.12)}}
+.glass{background:var(--card);border:1px solid var(--bd);border-radius:20px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.grad{background:linear-gradient(135deg,var(--p1),var(--p2));-webkit-background-clip:text;background-clip:text;color:transparent}
+button{font:inherit;cursor:pointer;border:0;color:inherit}
+input{font:inherit;color:var(--tx);background:rgba(255,255,255,.06);border:1px solid var(--bd);border-radius:12px;padding:11px 14px;width:100%;outline:none;transition:.2s}
+input:focus{border-color:var(--p2);box-shadow:0 0 0 3px rgba(34,211,238,.15)}
+label{display:block;font-size:12px;color:var(--mut);margin:12px 0 6px}
+.btn{background:linear-gradient(135deg,var(--p1),var(--p2));padding:11px 20px;border-radius:12px;font-weight:600;transition:.2s;box-shadow:0 8px 24px -8px rgba(139,92,246,.7)}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.btn.ghost{background:var(--card);border:1px solid var(--bd);box-shadow:none}
+.btn.sm{padding:7px 12px;font-size:12px;border-radius:10px}
+.btn.red{background:rgba(251,113,133,.15);border:1px solid rgba(251,113,133,.35);color:var(--bad);box-shadow:none}
+.hide{display:none!important}
+
+/* login */
+#login{min-height:100vh;display:grid;place-items:center;padding:20px}
+.lbox{width:100%;max-width:400px;padding:36px 30px;text-align:center;animation:up .6s}
+.logo{width:68px;height:68px;margin:0 auto 14px;border-radius:20px;display:grid;place-items:center;font-size:32px;background:linear-gradient(135deg,var(--p1),var(--p2));box-shadow:0 12px 40px -8px rgba(139,92,246,.8)}
+.lbox h1{font-size:26px;font-weight:800}
+.lbox p{color:var(--mut);font-size:13px;margin:4px 0 14px}
+.lbox .btn{width:100%;margin-top:20px;padding:13px}
+.hint{margin-top:16px;font-size:12px;color:var(--mut)}
+@keyframes up{from{opacity:0;transform:translateY(20px)}}
+
+/* app */
+#app{max-width:1150px;margin:0 auto;padding:20px}
+header{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;margin-bottom:20px;gap:10px;flex-wrap:wrap}
+header .t{display:flex;align-items:center;gap:12px;font-weight:800;font-size:20px}
+header .t .logo{width:42px;height:42px;font-size:20px;border-radius:13px;margin:0}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.warn{background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.4);color:var(--warn);padding:12px 16px;border-radius:14px;margin-bottom:18px;font-size:13px;display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:22px}
+.stat{padding:20px;animation:up .5s backwards}
+.stat:nth-child(2){animation-delay:.07s}.stat:nth-child(3){animation-delay:.14s}.stat:nth-child(4){animation-delay:.21s}
+.stat small{color:var(--mut);font-size:12px}
+.stat b{display:block;font-size:28px;margin-top:6px;font-weight:800}
+.stat .ic{float:left;font-size:22px;opacity:.85}
+.bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.bar h2{font-size:18px}
+.users{display:grid;gap:14px}
+.u{padding:18px 20px;display:grid;grid-template-columns:1.3fr 1.5fr auto;gap:18px;align-items:center;animation:up .4s backwards}
+.u .n{font-weight:600;font-size:16px;display:flex;align-items:center;gap:8px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok)}
+.dot.off{background:var(--bad);box-shadow:0 0 10px var(--bad)}
+.u .m{color:var(--mut);font-size:12px;margin-top:6px}
+.prog{height:9px;background:rgba(255,255,255,.08);border-radius:9px;overflow:hidden;margin:8px 0 6px}
+.prog i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--p1),var(--p2));transition:width .6s}
+.prog i.hi{background:linear-gradient(90deg,var(--warn),var(--bad))}
+.row{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.chip{font-size:11px;padding:2px 9px;border-radius:20px;background:rgba(34,211,238,.12);color:var(--p2);margin-inline-start:6px}
+@media(max-width:820px){.u{grid-template-columns:1fr}.row{justify-content:flex-start}}
+
+/* modal */
+.ov{position:fixed;inset:0;background:rgba(3,3,10,.7);backdrop-filter:blur(6px);display:grid;place-items:center;padding:18px;z-index:50;animation:fd .2s}
+@keyframes fd{from{opacity:0}}
+.md{width:100%;max-width:460px;max-height:92vh;overflow:auto;padding:26px;background:#10101f;border:1px solid var(--bd);border-radius:22px;animation:up .3s}
+.md h3{margin-bottom:6px;font-size:18px}
+.md .f{display:flex;gap:10px;margin-top:22px}
+.md .f .btn{flex:1}
+.qr{display:grid;place-items:center;padding:16px;background:#fff;border-radius:16px;margin:14px auto;width:fit-content}
+.ro{direction:ltr;text-align:left;font-size:11px;word-break:break-all;background:rgba(255,255,255,.06);padding:10px;border-radius:10px;color:var(--mut);margin-top:8px}
+.sep{height:1px;background:var(--bd);margin:22px 0 6px}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#1b1b33;border:1px solid var(--bd);padding:12px 22px;border-radius:14px;z-index:99;font-size:14px;opacity:0;pointer-events:none;transition:.3s}
+#toast.s{opacity:1;transform:translateX(-50%) translateY(-8px)}
+.empty{text-align:center;color:var(--mut);padding:40px}
+</style>
+</head>
+<body>
+<div class="bg"><i></i><i></i><i></i></div>
+
+<!-- ورود -->
+<div id="login" class="hide">
+  <form class="lbox glass" id="lf">
+    <div class="logo">✦</div>
+    <h1 class="grad">Nova Panel</h1>
+    <p>برای ورود به پنل مدیریت لاگین کن</p>
+    <label>نام کاربری</label><input id="lu" autocomplete="username" value="" required>
+    <label>رمز عبور</label><input id="lp" type="password" autocomplete="current-password" required>
+    <button class="btn" type="submit">ورود</button>
+    <div class="hint">پیش‌فرض: <b>admin</b> / <b>admin</b></div>
+  </form>
+</div>
+
+<!-- پنل -->
+<div id="app" class="hide">
+  <header class="glass">
+    <div class="t"><div class="logo">✦</div><span class="grad">Nova Panel</span></div>
+    <div class="acts">
+      <button class="btn ghost sm" onclick="openSettings()">⚙️ تنظیمات</button>
+      <button class="btn ghost sm" onclick="logout()">خروج</button>
+    </div>
+  </header>
+
+  <div id="warn" class="warn hide">
+    <span>⚠️ هنوز رمز پیش‌فرض (admin/admin) فعاله. همین الان عوضش کن!</span>
+    <button class="btn sm" onclick="openSettings()">تغییر رمز</button>
+  </div>
+
+  <div class="stats">
+    <div class="stat glass"><span class="ic">👥</span><small>کل کاربران</small><b id="s1">0</b></div>
+    <div class="stat glass"><span class="ic">✅</span><small>کاربران فعال</small><b id="s2">0</b></div>
+    <div class="stat glass"><span class="ic">📶</span><small>آنلاین الان</small><b id="s3">0</b></div>
+    <div class="stat glass"><span class="ic">📊</span><small>ترافیک کل</small><b id="s4">0</b></div>
+  </div>
+
+  <div class="bar">
+    <h2>کاربران / کانفیگ‌ها</h2>
+    <button class="btn" onclick="openUser()">＋ ساخت کانفیگ جدید</button>
+  </div>
+  <div id="list" class="users"></div>
+</div>
+
+<div id="toast"></div>
+<div id="mroot"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+let S=null;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function api(m,u,b){
+  const r=await fetch(u,{method:m,headers:{'Content-Type':'application/json'},body:b?JSON.stringify(b):undefined});
+  const j=await r.json().catch(()=>({}));
+  if(r.status===401&&u!=='/api/login'){showLogin();throw new Error('نشست منقضی شد')}
+  if(!r.ok)throw new Error(j.error||'خطا');
+  return j;
+}
+function toast(t){const e=$('#toast');e.textContent=t;e.className='s';clearTimeout(e._t);e._t=setTimeout(()=>e.className='',2200)}
+function fmt(b){if(!b)return '0 B';const u=['B','KB','MB','GB','TB'];let i=Math.min(4,Math.floor(Math.log(b)/Math.log(1024)));return (b/Math.pow(1024,i)).toFixed(i?2:0)+' '+u[i]}
+function copy(t){
+  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('کپی شد ✓')).catch(()=>{
+    const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();toast('کپی شد ✓')})
+}
+function showLogin(){$('#app').classList.add('hide');$('#login').classList.remove('hide')}
+function dstr(ts){return ts?new Date(ts).toLocaleDateString('fa-IR'):'نامحدود'}
+function dval(ts){return ts?new Date(ts).toISOString().slice(0,10):''}
+
+$('#lf').onsubmit=async e=>{
+  e.preventDefault();
+  try{await api('POST','/api/login',{user:$('#lu').value,pass:$('#lp').value});await init()}
+  catch(x){toast(x.message)}
+};
+async function logout(){await api('POST','/api/logout').catch(()=>{});showLogin()}
+
+async function init(){
+  try{S=await api('GET','/api/state')}catch{return showLogin()}
+  $('#login').classList.add('hide');$('#app').classList.remove('hide');render();
+}
+function render(){
+  $('#warn').classList.toggle('hide',!S.admin.isDefault);
+  $('#s1').textContent=S.stats.users;$('#s2').textContent=S.stats.active;
+  $('#s3').textContent=S.stats.online;$('#s4').textContent=fmt(S.stats.total);
+  const L=$('#list');
+  if(!S.users.length){L.innerHTML='<div class="empty glass">هنوز کانفیگی نساختی 🚀</div>';return}
+  L.innerHTML=S.users.map((u,i)=>{
+    const pc=u.limit?Math.min(100,u.used/u.limit*100):0;
+    return `<div class="u glass" style="animation-delay:${i*.04}s">
+      <div><div class="n"><span class="dot ${u.ok?'':'off'}"></span>${esc(u.name)}${u.online?`<span class="chip">${u.online} آنلاین</span>`:''}</div>
+      <div class="m">انقضا: ${dstr(u.expire)} ${!u.enabled?' • غیرفعال':''}</div></div>
+      <div><div class="m" style="display:flex;justify-content:space-between"><span>${fmt(u.used)}</span><span>${u.limit?fmt(u.limit):'∞ نامحدود'}</span></div>
+      <div class="prog"><i class="${pc>85?'hi':''}" style="width:${u.limit?pc:100}%;${u.limit?'':'opacity:.25'}"></i></div></div>
+      <div class="row">
+        <button class="btn sm" onclick="showQR('${u.id}')">QR / لینک</button>
+        <button class="btn ghost sm" onclick="copy(U('${u.id}').link)">کپی کانفیگ</button>
+        <button class="btn ghost sm" onclick="copy(U('${u.id}').subUrl)">کپی ساب</button>
+        <button class="btn ghost sm" onclick="openUser('${u.id}')">ویرایش</button>
+      </div></div>`}).join('');
+}
+const U=id=>S.users.find(u=>u.id===id);
+async function refresh(){S=await api('GET','/api/state');render()}
+setInterval(()=>{if(!$('#app').classList.contains('hide')&&!$('#mroot').innerHTML)refresh().catch(()=>{})},8000);
+
+function modal(html){$('#mroot').innerHTML=`<div class="ov" onclick="if(event.target===this)closeM()"><div class="md">${html}</div></div>`}
+function closeM(){$('#mroot').innerHTML=''}
+
+function openUser(id){
+  const u=id?U(id):null;
+  modal(`<h3>${u?'ویرایش کانفیگ':'ساخت کانفیگ جدید'}</h3>
+  <label>نام</label><input id="fn" value="${u?esc(u.name):''}" placeholder="مثلاً ali">
+  <label>حجم (گیگابایت) — 0 = نامحدود</label><input id="fl" type="number" min="0" step="0.5" value="${u?+(u.limit/1073741824).toFixed(2):0}">
+  <label>تاریخ انقضا — خالی = نامحدود</label><input id="fe" type="date" value="${u?dval(u.expire):''}">
+  ${u?`<label style="display:flex;gap:8px;align-items:center;margin-top:16px"><input id="fa" type="checkbox" style="width:auto" ${u.enabled?'checked':''}> فعال</label>
+  <div class="sep"></div><div class="row" style="justify-content:flex-start;margin-top:12px">
+   <button class="btn ghost sm" onclick="act('${u.id}','reset')">ریست ترافیک</button>
+   <button class="btn ghost sm" onclick="act('${u.id}','regen')">UUID/ساب جدید</button>
+   <button class="btn red sm" onclick="del('${u.id}')">حذف</button></div>`:''}
+  <div class="f"><button class="btn ghost" onclick="closeM()">انصراف</button><button class="btn" onclick="saveUser('${id||''}')">ذخیره</button></div>`);
+}
+async function saveUser(id){
+  const b={name:$('#fn').value,limitGB:+$('#fl').value||0,expire:$('#fe').value};
+  try{
+    if(id){b.enabled=$('#fa').checked;await api('PUT','/api/users/'+id,b)}else await api('POST','/api/users',b);
+    closeM();await refresh();toast('ذخیره شد ✓');
+  }catch(e){toast(e.message)}
+}
+async function act(id,a){
+  if(a==='regen'&&!confirm('لینک قبلی از کار می‌افته. مطمئنی؟'))return;
+  await api('POST',`/api/users/${id}/${a}`);closeM();await refresh();toast('انجام شد ✓');
+}
+async function del(id){
+  if(!confirm('این کانفیگ حذف بشه؟'))return;
+  await api('DELETE','/api/users/'+id);closeM();await refresh();toast('حذف شد');
+}
+function showQR(id){
+  const u=U(id);
+  modal(`<h3 style="text-align:center">${esc(u.name)}</h3>
+  <div class="qr" id="qr"></div>
+  <div class="row" style="justify-content:center"><button class="btn sm" onclick="copy(U('${id}').link)">کپی کانفیگ</button>
+  <button class="btn ghost sm" onclick="copy(U('${id}').subUrl)">کپی ساب‌لینک</button>
+  <a class="btn ghost sm" style="text-decoration:none" target="_blank" href="${esc(u.subUrl)}">صفحه ساب ↗</a></div>
+  <div class="ro">${esc(u.link)}</div>
+  <div class="f"><button class="btn ghost" onclick="closeM()">بستن</button></div>`);
+  try{new QRCode($('#qr'),{text:u.link,width:220,height:220,correctLevel:QRCode.CorrectLevel.L})}catch{$('#qr').textContent='QR لود نشد'}
+}
+function openSettings(){
+  const s=S.settings;
+  modal(`<h3>⚙️ تنظیمات</h3>
+  <label>پیشوند اسم کانفیگ</label><input id="sr" value="${esc(s.remark)}">
+  <label>دامنه (Host/SNI) — خالی = خودکار: ${esc(s.effectiveHost)}</label><input id="sh" value="${esc(s.host)}" dir="ltr">
+  <label>آدرس اتصال (IP تمیز/CDN) — اختیاری</label><input id="sa" value="${esc(s.address)}" dir="ltr">
+  <label>پورت کلاینت</label><input id="sp" type="number" value="${s.port}">
+  <label>مسیر WebSocket</label><input id="sw" value="${esc(s.wsPath)}" dir="ltr">
+  <div class="f"><button class="btn" onclick="saveSettings()">ذخیره تنظیمات</button></div>
+  <div class="sep"></div><h3 style="margin-top:16px">🔐 تغییر یوزر و رمز ادمین</h3>
+  <label>یوزرنیم جدید</label><input id="pu" value="${esc(S.admin.user)}" dir="ltr">
+  <label>رمز جدید (حداقل ۶ کاراکتر)</label><input id="pp" type="password">
+  <div class="f"><button class="btn ghost" onclick="savePass()">تغییر رمز</button><button class="btn ghost" onclick="closeM()">بستن</button></div>`);
+}
+async function saveSettings(){
+  try{await api('PUT','/api/settings',{remark:$('#sr').value,host:$('#sh').value,address:$('#sa').value,port:+$('#sp').value,wsPath:$('#sw').value});
+  closeM();await refresh();toast('ذخیره شد ✓ (لینک‌ها آپدیت شدن)')}catch(e){toast(e.message)}
+}
+async function savePass(){
+  try{await api('POST','/api/password',{user:$('#pu').value,pass:$('#pp').value});closeM();toast('رمز عوض شد؛ دوباره وارد شو');showLogin()}catch(e){toast(e.message)}
+}
+init();
+</script>
+</body>
+</html>
